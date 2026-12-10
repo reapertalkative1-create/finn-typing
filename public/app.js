@@ -22,15 +22,16 @@
   let words=[], done=[], current='', composing=false, startAt=null, endAt=null, timer=null, nodes=[];
   const duration=()=>Number($('duration').value);
   function build(){let bank=[...new Set([...common,...split(passages[0].join(' ').toLocaleLowerCase('vi')).map(w=>w.replace(/[.,!?;:]/gu,''))])];bank=bank.filter(w=>graphemes(w).length<=4);const pool=bank.slice();let output=[];while(output.length<600){const shuffled=pool.slice();for(let i=shuffled.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[shuffled[i],shuffled[j]]=[shuffled[j],shuffled[i]];}output.push(...shuffled);}return output.slice(0,600);}
-  // Credit only complete, exact submitted words. Spaces do not earn points.
-  function scoreWord(typed,target,committed=false){
-    const a=graphemes(typed),b=graphemes(target),exact=typed.normalize('NFC')===target.normalize('NFC');
-    if(committed)return {good:exact?b.length:0,bad:exact?0:Math.max(a.length,b.length),exact};
-    const prefix=a.length<=b.length&&a.every((c,i)=>c===b[i]);
-    return {good:0,bad:prefix?0:a.length,exact};
+  // Count each exact, submitted word once, irrespective of length.
+  function stats(){
+    let right=0,wrong=0;
+    for(let i=0;i<done.length;i++){
+      if(done[i].text.normalize('NFC')===words[i].normalize('NFC'))right++;else wrong++;
+    }
+    const sec=startAt===null?0:Math.max(0,Math.min(duration(),((endAt??performance.now())-startAt)/1000));
+    return {right,wrong,sec,remaining:Math.max(0,Math.ceil(duration()-sec)),speed:right&&sec>0?Math.round(right*60/Math.max(1,sec)):0,accuracy:right+wrong?Math.round(right*100/(right+wrong)):0};
   }
-  function stats(){let good=0,bad=0,right=0,wrong=0;for(let i=0;i<done.length;i++){const s=scoreWord(done[i].text,words[i],true);good+=s.good;bad+=s.bad;s.exact?right++:wrong++;}if(!composing&&current&&done.length<words.length)bad+=scoreWord(current,words[done.length]).bad;const sec=startAt===null?0:Math.max(0,Math.min(duration(),((endAt??performance.now())-startAt)/1000));return {good,bad,right,wrong,sec,remaining:Math.max(0,Math.ceil(duration()-sec)),speed:sec>=1?Math.round(good*12/sec):0,accuracy:good+bad?Math.round(good*100/(good+bad)):0};}
-  function metrics(){const s=stats();$('time').textContent=s.remaining;$('speed').textContent=s.speed;$('accuracy').textContent=s.accuracy+'%';$('correct').textContent=s.good;$('wrong').textContent=s.bad;return s;}
+  function metrics(){const s=stats();$('time').textContent=s.remaining;$('speed').textContent=s.speed;$('accuracy').textContent=s.accuracy+'%';$('correct').textContent=s.right;$('wrong').textContent=s.wrong;return s;}
   // Keep the reference text fixed: excess input is reported separately, not appended to the sample.
   function renderWord(i){
     const el=nodes[i];if(!el)return;
@@ -94,13 +95,13 @@
   function tick(){if(metrics().remaining===0)finish();}
   function start(){if(startAt!==null||!words.length)return;startAt=performance.now();timer=setInterval(tick,100);}
   function showResult(){const s=metrics();const values={rSpeed:s.speed,rAccuracy:s.accuracy+'%',rTime:s.sec.toFixed(1)+' giây',rRight:s.right,rWrong:s.wrong,resultStatus:endAt!==null?'Đã hoàn thành bài đánh máy':startAt!==null?'Kết quả tạm thời – thời gian vẫn chạy':'Chưa bắt đầu bài đánh máy'};for(const [id,value] of Object.entries(values))$(id).textContent=value;if(!dialog.open)dialog.showModal();}
-  function finish(){if(startAt===null||endAt!==null)return;endAt=performance.now();clearInterval(timer);timer=null;composing=false;if(current&&done.length<words.length){const i=done.length;done.push({text:current,space:false});current='';renderWord(i);}input.value='';syncKeyboard();input.disabled=true;metrics();$('notice').classList.remove('extra-notice');$('notice').textContent='Đã hoàn thành bài đánh máy.';showResult();}
-  function changed(){if(endAt!==null||!words.length||composing)return;const raw=input.value.normalize('NFC');if(raw.trim()&&startAt===null)start();if(startAt!==null&&stats().remaining===0){finish();return;}const parts=raw.split(/\s+/u);const tail=parts.pop()??'';for(const text of parts){if(!text||done.length>=words.length)continue;const i=done.length;done.push({text,space:i<words.length-1});renderWord(i);}current=done.length<words.length?tail:'';if(input.value!==current){input.value=current;syncKeyboard();}if(done.length>=words.length){finish();return;}renderWord(done.length);align();metrics();}
+  function finish(){if(startAt===null||endAt!==null)return;endAt=performance.now();clearInterval(timer);timer=null;composing=false;const unfinished=done.length;current='';if(unfinished<words.length)renderWord(unfinished);input.value='';syncKeyboard();input.disabled=true;metrics();$('notice').classList.remove('extra-notice');$('notice').textContent='Đã hoàn thành bài đánh máy.';showResult();}
+  function changed(){if(endAt!==null||!words.length||composing)return;const raw=input.value.normalize('NFC');if(raw.trim()&&startAt===null)start();if(startAt!==null&&stats().remaining===0){finish();return;}const parts=raw.split(/ +/u);const tail=parts.pop()??'';for(const text of parts){if(!text||done.length>=words.length)continue;const i=done.length;done.push({text});renderWord(i);}current=done.length<words.length?tail:'';if(input.value!==current){input.value=current;syncKeyboard();}if(done.length>=words.length){finish();return;}renderWord(done.length);align();metrics();}
   input.addEventListener('compositionstart',()=>{if(input.disabled)return;composing=true;});
   input.addEventListener('input',e=>{if(endAt!==null)return;if(composing||e.isComposing){current=input.value.normalize('NFC');if(current)start();renderWord(done.length);align();return;}changed();});
   input.addEventListener('compositionend',()=>{composing=false;if(endAt===null)changed();});
-  input.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing&&!composing&&e.keyCode!==229){e.preventDefault();if(input.value.trim()){input.value+=' ';changed();syncKeyboard();}}});
-  $('keyboard').addEventListener('finnie-key',e=>{if(e.detail.code==='Enter'&&!input.disabled&&!composing){e.preventDefault();if(input.value.trim()){input.value+=' ';changed();syncKeyboard();}focus();}});
+  input.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing&&!composing&&e.keyCode!==229)e.preventDefault();});
+  $('keyboard').addEventListener('finnie-key',e=>{if(e.detail.code==='Enter'&&!input.disabled&&!composing){e.preventDefault();focus();}});
   for(const ev of ['paste','drop'])input.addEventListener(ev,e=>e.preventDefault());
   input.addEventListener('beforeinput',e=>{if(e.inputType==='insertFromPaste'||e.inputType==='insertFromDrop')e.preventDefault();});
   $('reset').addEventListener('click',()=>{reset();focus();});$('refresh').addEventListener('click',()=>{reset(true);focus();});$('duration').addEventListener('change',()=>{reset();focus();});
