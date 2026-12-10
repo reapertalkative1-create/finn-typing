@@ -1,7 +1,7 @@
 FINNIE HR - TEST DANH MAY
 
 1. Giai nen ZIP, bam MO-WEB.cmd de mo bang trinh duyet mac dinh Windows.
-2. Che do tu ngau nhien mac dinh; chon thoi gian; do kho co dinh la De. Go tung tu, Space/Enter de chuyen tu.
+2. Che do tu ngau nhien mac dinh; chon thoi gian; do kho co dinh la De. Go tung tu, Space de chuyen tu.
 3. Ban phim ao nhan chuot/cham; dung ban phim vat ly de go tieng Viet qua bo go cua he dieu hanh.
 4. Danh lai giu nguyen de; Lam moi tao de moi.
 5. Xem ket qua tam thoi khong dung dong ho. Het gio tu dong chot bai.
@@ -10,11 +10,11 @@ FINNIE HR - TEST DANH MAY
 
 QUY TAC TINH DIEM
 - Chấm theo từ hoàn chỉnh, Unicode NFC, phân biệt chữ hoa/thường và dấu tiếng Việt.
-- Chỉ cộng ký tự đúng khi toàn bộ từ khớp và nhấn Space/Enter (hoặc hết giờ).
-- Từ sai, thiếu, thừa: 0 ký tự đúng; khi chốt, số lỗi = độ dài lớn hơn giữa từ nhập và từ mẫu.
-- Từ đang nhập đúng tiền tố chưa tính điểm; nếu có lỗi thì hiển thị số ký tự đã nhập là lỗi tạm thời, có thể sửa trước khi chốt.
-- Không tính điểm cho Space. WPM = ký tự đúng / 5 / số phút; độ chính xác = đúng / (đúng + sai).
-- Không tính trạng thái ghép dấu IME vào điểm tạm thời.
+- Chỉ tính 1 từ đúng khi toàn bộ từ khớp và được xác nhận bằng Space.
+- Từ sai, thiếu, thừa sau Space tính 1 từ sai; từ chưa xác nhận, kể cả khi hết giờ, không tính.
+- Tốc độ = số từ đúng × 60 / số giây đã gõ (mẫu số tối thiểu 1 giây để tránh số tăng đột biến lúc bắt đầu).
+- Độ chính xác = từ đúng / (từ đúng + từ sai) × 100%. Không tính theo số ký tự.
+- Không tính trạng thái ghép dấu IME vào điểm; Enter không xác nhận từ.
 
 TAI NGUYEN
 Nen ocean-4k.webp: 3840 x 2160, tach canh tu SVG nguon 1672 x 941 va noi suy Lanczos.
