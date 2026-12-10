@@ -6,11 +6,11 @@
   <meta name="theme-color" content="#00a6eb">
   <title>Finnie HR | Test đánh máy</title>
   <link rel="icon" href="assets/brand-mark.svg">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=word-score-2">
   <link rel="stylesheet" href="keyboard.css">
   <link rel="stylesheet" href="motion.css">
   <script defer src="keyboard.js"></script>
-  <script defer src="app.js"></script>
+  <script defer src="app.js?v=word-score-2"></script>
 </head>
 <body>
   <div class="scene" aria-hidden="true">
@@ -39,7 +39,7 @@
         <label><img class="ui-icon" src="assets/icons/time.svg" alt="" aria-hidden="true" width="64" height="64"> Thời gian: <select id="duration"><option>15</option><option>30</option><option selected>60</option><option>120</option><option>300</option></select> giây</label>
         <button type="button" id="refresh" class="small-button"><img class="ui-icon" src="assets/icons/refresh.svg" alt="" aria-hidden="true" width="64" height="64"> Làm mới</button>
       </section>
-      <div class="counts"><span><img class="ui-icon" src="assets/icons/correct.svg" alt="" aria-hidden="true" width="64" height="64"> Từ đúng: <strong id="correct">0</strong></span><span class="dot">•</span><span><img class="ui-icon" src="assets/icons/wrong.svg" alt="" aria-hidden="true" width="64" height="64"> Từ sai: <strong id="wrong">0</strong></span></div>
+      <div class="counts"><span><img class="ui-icon" src="assets/icons/correct.svg" alt="" aria-hidden="true" width="64" height="64"> Từ đúng: <strong id="wordCorrect">0</strong></span><span class="dot">•</span><span><img class="ui-icon" src="assets/icons/wrong.svg" alt="" aria-hidden="true" width="64" height="64"> Từ sai: <strong id="wordWrong">0</strong></span></div>
       <section id="passage" class="passage" aria-label="Văn bản mẫu" tabindex="0"><div id="passageRows" class="passage-rows"></div></section>
       <div class="input-wrap"><img class="ui-icon" src="assets/icons/input.svg" alt="" aria-hidden="true" width="64" height="64"><input id="typing" type="text" aria-label="Nhập bài đánh máy" placeholder="Bắt đầu gõ tại đây..." spellcheck="false" autocomplete="off" autocapitalize="off" autocorrect="off" enterkeyhint="next" maxlength="20000"></div>
       <p id="notice" class="notice" role="status">Gõ từng từ rồi nhấn Space để chuyển từ.</p>
