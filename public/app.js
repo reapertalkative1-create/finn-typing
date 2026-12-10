@@ -21,7 +21,7 @@
   const split=s=>s.normalize('NFC').trim().split(/\s+/u).filter(Boolean);
   let words=[], done=[], current='', composing=false, startAt=null, endAt=null, timer=null, nodes=[];
   const duration=()=>Number($('duration').value);
-  function build(){const level=Number($('difficulty').value);let bank=[...new Set([...common,...split(passages[level].join(' ').toLocaleLowerCase('vi')).map(w=>w.replace(/[.,!?;:]/gu,''))])];if(level===0)bank=bank.filter(w=>graphemes(w).length<=4);if(level===2)bank=bank.filter(w=>graphemes(w).length>=4);const pool=bank.slice();let output=[];while(output.length<600){const shuffled=pool.slice();for(let i=shuffled.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[shuffled[i],shuffled[j]]=[shuffled[j],shuffled[i]];}output.push(...shuffled);}return output.slice(0,600);}
+  function build(){let bank=[...new Set([...common,...split(passages[0].join(' ').toLocaleLowerCase('vi')).map(w=>w.replace(/[.,!?;:]/gu,''))])];bank=bank.filter(w=>graphemes(w).length<=4);const pool=bank.slice();let output=[];while(output.length<600){const shuffled=pool.slice();for(let i=shuffled.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[shuffled[i],shuffled[j]]=[shuffled[j],shuffled[i]];}output.push(...shuffled);}return output.slice(0,600);}
   // Credit only complete, exact submitted words. Spaces do not earn points.
   function scoreWord(typed,target,committed=false){
     const a=graphemes(typed),b=graphemes(target),exact=typed.normalize('NFC')===target.normalize('NFC');
@@ -75,7 +75,7 @@
   $('keyboard').addEventListener('finnie-key',e=>{if(e.detail.code==='Enter'&&!input.disabled&&!composing){e.preventDefault();if(input.value.trim()){input.value+=' ';changed();syncKeyboard();}focus();}});
   for(const ev of ['paste','drop'])input.addEventListener(ev,e=>e.preventDefault());
   input.addEventListener('beforeinput',e=>{if(e.inputType==='insertFromPaste'||e.inputType==='insertFromDrop')e.preventDefault();});
-  $('reset').addEventListener('click',()=>{reset();focus();});$('refresh').addEventListener('click',()=>{reset(true);focus();});$('duration').addEventListener('change',()=>{reset();focus();});$('difficulty').addEventListener('change',()=>{reset(true);focus();});
+  $('reset').addEventListener('click',()=>{reset();focus();});$('refresh').addEventListener('click',()=>{reset(true);focus();});$('duration').addEventListener('change',()=>{reset();focus();});
   $('result').addEventListener('click',showResult);$('close').addEventListener('click',()=>dialog.close());$('resultBack').addEventListener('click',()=>dialog.close());$('retry').addEventListener('click',()=>{dialog.close();reset();focus();});dialog.addEventListener('close',focus);window.addEventListener('resize',align);
   // Focus before the native default action, without synthesizing text or altering IME.
   window.addEventListener('keydown',e=>{
