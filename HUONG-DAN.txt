@@ -28,7 +28,7 @@ BAN PHIM 3D VA HIEU UNG DONG
 - Tai nguyen moi duoc tach tu Finnie-HR-All-SVG(1).zip va chuyen sang WebP. Nen duoc noi suy 3840 x 2160, cac linh vat giu kich thuoc nguon. Khong con ma ban phim phang cu.
 - Kiem thu 164 truong hop bang Chromium, nap noi dung va tai nguyen nhung vao trinh duyet. Chua deploy.
 
-Sửa hiển thị đoạn văn: desktop 2 dòng trọn vẹn, mobile 3 dòng; ký tự gõ thừa báo riêng dưới ô nhập và vẫn tính lỗi. Không thay đổi bàn phím 3D, Telex hay hoạt ảnh nền.
+Sửa hiển thị đoạn văn: desktop 2 dòng trọn vẹn, mobile 3 dòng; ký tự gõ thừa báo riêng dưới ô nhập; chỉ tính một từ sai nếu nhấn Space để chốt từ sai. Không thay đổi bàn phím 3D, Telex hay hoạt ảnh nền.
 
 TỰ ĐỘNG BẮT ĐẦU
 - Máy tính: mở trang là ô nhập sẵn sàng. Đồng hồ chỉ bắt đầu khi nhập ký tự đầu tiên, không tự chạy khi tải trang.
