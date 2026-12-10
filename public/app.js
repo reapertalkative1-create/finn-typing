@@ -19,10 +19,9 @@
   const segmenter=typeof Intl.Segmenter==='function'?new Intl.Segmenter('vi',{granularity:'grapheme'}):null;
   const graphemes=s=>segmenter?Array.from(segmenter.segment(s.normalize('NFC')),x=>x.segment):Array.from(s.normalize('NFC'));
   const split=s=>s.normalize('NFC').trim().split(/\s+/u).filter(Boolean);
-  const choose=a=>a[Math.floor(Math.random()*a.length)];
-  let mode='free', words=[], done=[], current='', composing=false, startAt=null, endAt=null, timer=null, nodes=[], customText='';
+  let words=[], done=[], current='', composing=false, startAt=null, endAt=null, timer=null, nodes=[];
   const duration=()=>Number($('duration').value);
-  function build(){const level=Number($('difficulty').value);if(mode==='custom')return split(customText);if(mode==='paragraph')return split(passages[level].join(' '));let bank=[...new Set([...common,...split(passages[level].join(' ').toLocaleLowerCase('vi')).map(w=>w.replace(/[.,!?;:]/gu,''))])];if(level===0)bank=bank.filter(w=>graphemes(w).length<=4);if(level===2)bank=bank.filter(w=>graphemes(w).length>=4);if(mode==='free')return Array.from({length:600},()=>choose(bank));const pool=bank.slice();let output=[];while(output.length<600){const shuffled=pool.slice();for(let i=shuffled.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[shuffled[i],shuffled[j]]=[shuffled[j],shuffled[i]];}output.push(...shuffled);}return output.slice(0,600);}
+  function build(){const level=Number($('difficulty').value);let bank=[...new Set([...common,...split(passages[level].join(' ').toLocaleLowerCase('vi')).map(w=>w.replace(/[.,!?;:]/gu,''))])];if(level===0)bank=bank.filter(w=>graphemes(w).length<=4);if(level===2)bank=bank.filter(w=>graphemes(w).length>=4);const pool=bank.slice();let output=[];while(output.length<600){const shuffled=pool.slice();for(let i=shuffled.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[shuffled[i],shuffled[j]]=[shuffled[j],shuffled[i]];}output.push(...shuffled);}return output.slice(0,600);}
   // Credit only complete, exact submitted words. Spaces do not earn points.
   function scoreWord(typed,target,committed=false){
     const a=graphemes(typed),b=graphemes(target),exact=typed.normalize('NFC')===target.normalize('NFC');
@@ -61,9 +60,9 @@
     const top=c.top-p.top+passage.scrollTop;
     if(c.top<p.top-1||c.bottom>p.bottom+1)passage.scrollTop=top;
   }
-  function renderAll(){const frag=document.createDocumentFragment();nodes=words.map((w,i)=>{const el=document.createElement('span');el.className='word';el.textContent=w;frag.append(el,document.createTextNode(' '));return el;});passage.replaceChildren(frag);passage.scrollTop=0;$('notice').classList.remove('extra-notice');if(!words.length){passage.textContent='Nhập văn bản tùy chỉnh rồi chọn Áp dụng văn bản.';}else renderWord(0);metrics();}
+  function renderAll(){const frag=document.createDocumentFragment();nodes=words.map((w,i)=>{const el=document.createElement('span');el.className='word';el.textContent=w;frag.append(el,document.createTextNode(' '));return el;});passage.replaceChildren(frag);passage.scrollTop=0;$('notice').classList.remove('extra-notice');if(words.length)renderWord(0);metrics();}
   function focus(){if(!input.disabled)input.focus({preventScroll:true});}
-  function reset(fresh=false){clearInterval(timer);timer=null;startAt=endAt=null;done=[];current='';composing=false;input.value='';keyboard.reset();syncKeyboard();if(fresh||!words.length)words=build();input.disabled=!words.length;$('notice').textContent=words.length?'Gõ từng từ rồi nhấn Space để chuyển từ.':'Hãy áp dụng văn bản trước khi bắt đầu.';renderAll();}
+  function reset(fresh=false){clearInterval(timer);timer=null;startAt=endAt=null;done=[];current='';composing=false;input.value='';keyboard.reset();syncKeyboard();if(fresh||!words.length)words=build();input.disabled=!words.length;$('notice').textContent='Gõ từng từ rồi nhấn Space để chuyển từ.';renderAll();}
   function tick(){if(metrics().remaining===0)finish();}
   function start(){if(startAt!==null||!words.length)return;startAt=performance.now();timer=setInterval(tick,100);}
   function showResult(){const s=metrics();const values={rSpeed:s.speed,rAccuracy:s.accuracy+'%',rTime:s.sec.toFixed(1)+' giây',rRight:s.right,rWrong:s.wrong,rGood:s.good,rBad:s.bad,resultStatus:endAt!==null?'Đã hoàn thành bài đánh máy':startAt!==null?'Kết quả tạm thời – thời gian vẫn chạy':'Chưa bắt đầu bài đánh máy'};for(const [id,value] of Object.entries(values))$(id).textContent=value;if(!dialog.open)dialog.showModal();}
@@ -77,15 +76,12 @@
   for(const ev of ['paste','drop'])input.addEventListener(ev,e=>e.preventDefault());
   input.addEventListener('beforeinput',e=>{if(e.inputType==='insertFromPaste'||e.inputType==='insertFromDrop')e.preventDefault();});
   $('reset').addEventListener('click',()=>{reset();focus();});$('refresh').addEventListener('click',()=>{reset(true);focus();});$('duration').addEventListener('change',()=>{reset();focus();});$('difficulty').addEventListener('change',()=>{reset(true);focus();});
-  $('modes').addEventListener('click',e=>{const b=e.target.closest('button[data-mode]');if(!b)return;mode=b.dataset.mode;for(const tab of $('modes').querySelectorAll('button'))tab.setAttribute('aria-pressed',String(tab===b));$('customBox').hidden=mode!=='custom';$('customError').textContent='';reset(true);if(mode==='custom')$('custom').focus();else focus();});
-  $('apply').addEventListener('click',()=>{const text=$('custom').value.trim();if(!text){$('customError').textContent='Vui lòng nhập văn bản luyện tập.';$('custom').focus();return;}customText=text;reset(true);$('customBox').hidden=true;focus();});
   $('result').addEventListener('click',showResult);$('close').addEventListener('click',()=>dialog.close());$('resultBack').addEventListener('click',()=>dialog.close());$('retry').addEventListener('click',()=>{dialog.close();reset();focus();});dialog.addEventListener('close',focus);window.addEventListener('resize',align);
   // Focus before the native default action, without synthesizing text or altering IME.
   window.addEventListener('keydown',e=>{
     if(e.defaultPrevented||input.disabled||dialog.open||document.activeElement===input||!words.length)return;
     const active=document.activeElement;
     if(active?.closest('input, textarea, select, [contenteditable]:not([contenteditable="false"]), [role="textbox"]'))return;
-    if(!$('customBox').hidden)return;
     if(e.metaKey||((e.ctrlKey||e.altKey)&&!e.getModifierState('AltGraph')))return;
     const printable=typeof e.key==='string'&&Array.from(e.key).length===1;
     const imeKey=(e.isComposing||e.keyCode===229||e.key==='Process'||e.key==='Unidentified')&&/^(Key[A-Z]|Digit[0-9]|Numpad[0-9]|Space|Minus|Equal|BracketLeft|BracketRight|Backslash|Semicolon|Quote|Comma|Period|Slash|Backquote)$/.test(e.code);
