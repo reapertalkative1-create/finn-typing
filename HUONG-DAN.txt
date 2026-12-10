@@ -1,0 +1,48 @@
+FINNIE HR - TEST DANH MAY
+
+1. Giai nen ZIP, bam MO-WEB.cmd de mo bang trinh duyet mac dinh Windows.
+2. Chon che do, thoi gian, do kho. Go tung tu, Space/Enter de chuyen tu.
+3. Ban phim ao nhan chuot/cham; dung ban phim vat ly de go tieng Viet qua bo go cua he dieu hanh.
+4. Lam lai giu nguyen de; Lam moi tao de moi (van ban tuy chinh giu noi dung da ap dung).
+5. Xem ket qua tam thoi khong dung dong ho. Het gio tu dong chot bai.
+6. Cloudflare: giu wrangler.toml va thu muc public. Chay npx wrangler deploy sau khi dang nhap Wrangler.
+   Neu dang dung GitHub auto-deploy, thay source trong repo, kiem tra cau hinh build va commit/push.
+
+QUY TAC TINH DIEM
+- Chấm theo từ hoàn chỉnh, Unicode NFC, phân biệt chữ hoa/thường và dấu tiếng Việt.
+- Chỉ cộng ký tự đúng khi toàn bộ từ khớp và nhấn Space/Enter (hoặc hết giờ).
+- Từ sai, thiếu, thừa: 0 ký tự đúng; khi chốt, số lỗi = độ dài lớn hơn giữa từ nhập và từ mẫu.
+- Từ đang nhập đúng tiền tố chưa tính điểm; nếu có lỗi thì hiển thị số ký tự đã nhập là lỗi tạm thời, có thể sửa trước khi chốt.
+- Không tính điểm cho Space. WPM = ký tự đúng / 5 / số phút; độ chính xác = đúng / (đúng + sai).
+- Không tính trạng thái ghép dấu IME vào điểm tạm thời.
+
+TAI NGUYEN
+Nen ocean-4k.webp: 3840 x 2160, tach canh tu SVG nguon 1672 x 941 va noi suy Lanczos.
+Logo va favicon tach tu cung SVG. HTML/CSS render tat ca dieu khien va tung phim; khong su dung anh ban phim.
+Day la frontend tinh, khong co backend, khong xac thuc ket qua tu xa.
+
+BAN PHIM 3D VA HIEU UNG DONG
+- Ban phim 87 phim goc nghieng 29 do, khong dung anh tinh. Nhan phim sang vang va lun ngay; nha phim noi ngay. Mau vang duoc giu toi da 75ms cho thao tac nhanh.
+- Ho tro nhan ma phim du phong va suy luan Telex tu thay doi van ban. Bo go UniKey tren Windows chua duoc kiem thu truc tiep. Khong tu cai bo go Telex vao web.
+- Nut Hieu ung dong tren goc phai cho phep bat/tat chuyen dong canh bien, linh vat, may, co va bong bong; khong tat hieu ung ban phim.
+- Tai nguyen moi duoc tach tu Finnie-HR-All-SVG(1).zip va chuyen sang WebP. Nen duoc noi suy 3840 x 2160, cac linh vat giu kich thuoc nguon. Khong con ma ban phim phang cu.
+- Kiem thu 164 truong hop bang Chromium, nap noi dung va tai nguyen nhung vao trinh duyet. Chua deploy.
+
+Sửa hiển thị đoạn văn: desktop 2 dòng trọn vẹn, mobile 3 dòng; ký tự gõ thừa báo riêng dưới ô nhập và vẫn tính lỗi. Không thay đổi bàn phím 3D, Telex hay hoạt ảnh nền.
+
+TỰ ĐỘNG BẮT ĐẦU
+- Máy tính: mở trang là ô nhập sẵn sàng. Đồng hồ chỉ bắt đầu khi nhập ký tự đầu tiên, không tự chạy khi tải trang.
+- Nếu bấm ra ngoài vùng nhập, gõ ký tự sẽ tự chuyển về ô nhập bằng cơ chế nhập liệu gốc của trình duyệt. Không chặn phím tắt, ô chọn, trình sửa văn bản tùy chỉnh hoặc hộp kết quả.
+- Điện thoại không tự bật bàn phím phần mềm khi tải trang; có thể chạm ô nhập/bàn phím ảo hoặc dùng bàn phím vật lý.
+- Giữ nguyên bàn phím 3D, Telex và thuật toán chấm điểm theo từ. Chưa kiểm thử UniKey thật trên Windows.
+
+CHUYỂN ĐỘNG LOGO
+- Logo FINNIE HR và Test Đánh Máy nhấp nhô, nghiêng nhẹ, có ánh sáng quét qua.
+- Đồng bộ nút Hiệu ứng động và tùy chọn giảm chuyển động của hệ điều hành.
+- Chỉ sửa motion.css; không thay đổi logic đánh máy hoặc bàn phím 3D.
+
+Sua loi trung cot co: giu cot co trong nen, chi hien va chuyen dong la co; can toa do theo nen cover.
+
+CAP NHAT NHAN DIEN: Logo SVG moi, 19 icon SVG rieng, favicon moi. Giu nguyen ban phim 3D va logic cham diem. Kiem thu 180/180 bang Chromium nhung source; chua deploy va chua kiem thu UniKey tren Windows.
+
+HIEU UNG KET QUA: Nhay len, roi xuong giua va nay nhe (760ms), bong bong va tia nuoc tan dan. Ton trong nut Hieu ung dong va prefers-reduced-motion. Khong doi app.js, keyboard.js hay cach tinh diem.

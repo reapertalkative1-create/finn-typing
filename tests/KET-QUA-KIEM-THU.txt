@@ -1,0 +1,197 @@
+PASS 87 distinct physical key codes
+PASS no horizontal overflow
+PASS desktop fits 1440x900 viewport
+PASS desktop keyboard fits horizontally
+PASS all desktop keys have nonzero rectangles
+PASS 3D angle retained
+PASS motion enabled
+PASS motion toggle stops animations
+PASS only G pressed
+PASS G releases
+PASS highlight Escape
+PASS highlight F1
+PASS highlight F2
+PASS highlight F3
+PASS highlight F4
+PASS highlight F5
+PASS highlight F6
+PASS highlight F7
+PASS highlight F8
+PASS highlight F9
+PASS highlight F10
+PASS highlight F11
+PASS highlight F12
+PASS highlight PrintScreen
+PASS highlight ScrollLock
+PASS highlight Pause
+PASS highlight Backquote
+PASS highlight Digit1
+PASS highlight Digit2
+PASS highlight Digit3
+PASS highlight Digit4
+PASS highlight Digit5
+PASS highlight Digit6
+PASS highlight Digit7
+PASS highlight Digit8
+PASS highlight Digit9
+PASS highlight Digit0
+PASS highlight Minus
+PASS highlight Equal
+PASS highlight Backspace
+PASS highlight Tab
+PASS highlight KeyQ
+PASS highlight KeyW
+PASS highlight KeyE
+PASS highlight KeyR
+PASS highlight KeyT
+PASS highlight KeyY
+PASS highlight KeyU
+PASS highlight KeyI
+PASS highlight KeyO
+PASS highlight KeyP
+PASS highlight BracketLeft
+PASS highlight BracketRight
+PASS highlight Backslash
+PASS highlight CapsLock
+PASS highlight KeyA
+PASS highlight KeyS
+PASS highlight KeyD
+PASS highlight KeyF
+PASS highlight KeyG
+PASS highlight KeyH
+PASS highlight KeyJ
+PASS highlight KeyK
+PASS highlight KeyL
+PASS highlight Semicolon
+PASS highlight Quote
+PASS highlight Enter
+PASS highlight ShiftLeft
+PASS highlight KeyZ
+PASS highlight KeyX
+PASS highlight KeyC
+PASS highlight KeyV
+PASS highlight KeyB
+PASS highlight KeyN
+PASS highlight KeyM
+PASS highlight Comma
+PASS highlight Period
+PASS highlight Slash
+PASS highlight ShiftRight
+PASS highlight ControlLeft
+PASS highlight MetaLeft
+PASS highlight AltLeft
+PASS highlight Space
+PASS highlight AltRight
+PASS highlight MetaRight
+PASS highlight ContextMenu
+PASS highlight ControlRight
+PASS highlight Insert
+PASS highlight Home
+PASS highlight PageUp
+PASS highlight Delete
+PASS highlight End
+PASS highlight PageDown
+PASS highlight ArrowUp
+PASS highlight ArrowLeft
+PASS highlight ArrowDown
+PASS highlight ArrowRight
+PASS Telex aa replacement flashes A
+PASS Telex replacement preserves Unicode
+PASS rapid 40 A presses have immediate feedback
+PASS keyboard animation has zero transition delay
+PASS simultaneous Shift and A
+PASS excess letters do not alter reference text or word positions
+PASS extra letters still count as errors
+PASS extra notice displays red and actual characters
+PASS exactly two full desktop lines
+PASS 1000 surplus characters do not change layout
+PASS backspace clears extra notice and errors
+PASS auto-scroll keeps active word visible across 80 words
+PASS empty custom validation
+PASS one correct letter earns zero credit
+PASS exact word before Space earns no credit
+PASS wrong word earns no partial credit
+PASS live mismatched letters visible without blue credit
+PASS wrong submission earns zero credit including Space
+PASS submitted wrong word fully red
+PASS case and exact word submission
+PASS completion auto result
+PASS retry clears counters
+PASS IME composing state visible
+PASS NFC Vietnamese combining marks not scored before submission
+PASS NFC exact Vietnamese word scores after Space
+PASS short submitted word earns zero credit
+PASS surplus submitted word earns zero credit
+PASS wrong accent earns zero credit
+PASS exact Enter submission earns four characters
+PASS paste prevented
+PASS virtual key inserts once
+PASS virtual Backspace
+PASS paragraph starts with uppercase
+PASS random shuffled mode
+PASS free practice mode
+PASS timer expires automatically
+PASS reset after timeout
+PASS no JS errors or failed resources
+PASS mobile no horizontal overflow
+PASS mobile shows three full lines
+PASS mobile touch G
+PASS 1920x1080 no horizontal overflow
+PASS 1920x1080 layout fits viewport
+PASS desktop starts with native typing focus
+PASS timer does not start on page load
+PASS modifier alone does not start timer
+PASS first physical character without click inserted once
+PASS first character starts countdown
+PASS first key after clicking passage inserted once
+PASS typing resumes after motion button without click on input
+PASS uppercase first key after blur preserved
+PASS custom editor protected from auto-focus
+PASS exact word credit unchanged after auto-focus
+PASS result modal protected from auto-focus
+PASS resume from result and finish
+PASS auto-start no JavaScript errors
+PASS mobile does not auto-open input on load
+PASS hardware keyboard on mobile routes first key
+PASS brand has continuous float animation
+PASS brand shine runs independently
+PASS brand shine cannot intercept input
+PASS brand changes transform without layout shift
+PASS motion toggle disables brand float and shine
+PASS typing still works with brand motion disabled
+PASS motion toggle restores brand float and shine
+PASS reduced motion disables brand animation
+PASS mobile brand animation enabled
+PASS flag cloth clipped to exclude duplicate pole
+PASS flag cloth moves independently
+PASS flag anchor matches ocean cover 1440x900
+PASS flag anchor matches ocean cover 1920x1080
+PASS flag anchor matches ocean cover 1280x1024
+PASS flag respects motion toggle
+PASS flag respects reduced motion
+PASS flag remains hidden on small mobile
+PASS all redesigned vector icons load
+PASS three stat icons are new SVG assets
+PASS all four mode tabs have SVG icons
+PASS new vector wordmark loads
+PASS motion label has no on/off suffix
+PASS motion icon is larger
+PASS motion toggle shows exactly one icon
+PASS motion label stays fixed when off
+PASS motion off icon shown
+PASS motion on icon restored
+PASS mobile SVG icons loaded
+183 checks passed
+PASS modal opens with ocean jump
+PASS decorations ignore pointer events
+PASS all six bubbles animate
+PASS final dialog centered
+PASS close still works
+PASS animation restarts on reopening
+PASS Escape closes result
+PASS motion toggle disables result and bubbles
+PASS retry still works
+PASS reduced motion disables result jump
+PASS mobile result fits viewport
+PASS no JavaScript errors
+12 result motion checks passed

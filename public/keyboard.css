@@ -1,0 +1,32 @@
+/* FINNIE keyboard — independently rendered keycaps, no raster images. */
+.finnie-kb{--board-w:1180px;--board-h:414px;position:relative;width:100%;height:var(--stage-h,460px);isolation:isolate;user-select:none;-webkit-user-select:none;touch-action:pan-y;font-family:Arial,'Segoe UI',sans-serif}
+.finnie-kb,.finnie-kb *{box-sizing:border-box}
+.finnie-kb .kb-stage{position:absolute;left:50%;top:0;width:1280px;height:420px;transform:translateX(-50%) scale(var(--kb-scale,1));transform-origin:top center;pointer-events:none}
+.finnie-kb .kb-board{position:absolute;left:50px;top:18px;width:1180px;height:414px;padding:18px 20px 22px;display:grid;grid-template-columns:930px 186px;grid-template-rows:54px 1fr;gap:13px 18px;border:3px solid #53f9ff;border-radius:45px;background:radial-gradient(ellipse at 50% -22%,#60eaff 0%,transparent 62%),linear-gradient(155deg,#0cc9fb 0%,#049af4 37%,#0575db 75%,#14bdf5 100%);box-shadow:inset 0 2px 2px #efffff,inset 0 0 0 5px #008dee,inset 0 0 16px 6px #17dafa,0 3px 0 #047ee0,0 8px 0 #03a8ee,0 15px 0 #0064cc,0 22px 0 #0442b9,0 29px 12px #003c8caa,0 38px 42px #005cbf66,0 0 19px #43f7ff;transform:perspective(1150px) rotateX(29deg);transform-origin:50% 60%;pointer-events:auto}
+.finnie-kb .kb-board::before{content:'';position:absolute;inset:7px;border:1px solid #b9ffffa0;border-radius:36px;pointer-events:none;box-shadow:0 0 9px #60f5ff,inset 0 0 12px #0070d955}
+.finnie-kb .kb-function,.finnie-kb .kb-nav-top,.finnie-kb .kb-row,.finnie-kb .kb-nav-row{display:flex;gap:5px;align-items:stretch;min-width:0}
+.finnie-kb .kb-function{justify-content:space-between;gap:16px;padding-bottom:3px}
+.finnie-kb .kb-group{display:flex;gap:5px}
+.finnie-kb .kb-main{display:grid;grid-template-rows:repeat(5,minmax(0,1fr));gap:9px;min-width:0}
+.finnie-kb .kb-nav{display:grid;grid-template-rows:repeat(5,minmax(0,1fr));gap:9px}
+.finnie-kb .kb-key{--u:1;--cap-top:#fff;--cap-bottom:#e9f3ff;--side:#83a6df;--side-dark:#4c72be;--legend:#092a9b;position:relative;isolation:isolate;appearance:none;-webkit-appearance:none;min-width:0;flex:0 0 calc(var(--u)*62px - 5px);padding:1px 3px 0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;border:1px solid #d8eaff;border-bottom-color:#adc7f6;border-radius:11px;background:linear-gradient(180deg,var(--cap-top),var(--cap-bottom));color:var(--legend);font-family:inherit;font-weight:900;font-size:20px;line-height:1.04;text-align:center;white-space:nowrap;cursor:pointer;outline:none;transform:translateY(-3px);box-shadow:inset 0 2px 2px #fff, inset 0 -2px 3px #7fb2ff30,0 3px 0 var(--side),0 6px 0 var(--side),0 9px 0 var(--side-dark),0 11px 0 #083e9a,0 13px 6px #003b987d;transition:none;color-scheme:light;touch-action:none;-webkit-tap-highlight-color:transparent}
+.finnie-kb .kb-key::before{content:'';position:absolute;inset:3px 4px 45%;background:linear-gradient(#fff7,#fff0);border-radius:8px;pointer-events:none;z-index:-1}
+.finnie-kb .kb-key.mod{--cap-top:#14b9ff;--cap-bottom:#0074ed;--side:#0060d5;--side-dark:#0341b9;--legend:white;border-color:#47cfff;border-bottom-color:#0065d2;text-shadow:0 1px 2px #0052b8;box-shadow:inset 0 2px 2px #b7f5ff99,inset 0 -2px 2px #005bd0,0 3px 0 var(--side),0 6px 0 var(--side),0 9px 0 var(--side-dark),0 11px 0 #003a95,0 13px 6px #003b9888}
+.finnie-kb .kb-key.small{font-size:14px}.finnie-kb .kb-key.wide{font-size:17px}.finnie-kb .kb-key.symbol{font-size:16px;gap:2px}.finnie-kb .kb-key.symbol .kb-shift{font-size:13px;font-weight:800;opacity:.8}.finnie-kb .kb-key.arrow{font-size:26px}.finnie-kb .kb-key.space::after{content:'';width:44%;height:2px;background:#b7cdef;border-radius:2px;position:absolute;bottom:8px;opacity:.65}
+.finnie-kb .kb-key:hover:not(.pressed){filter:brightness(1.06)}
+.finnie-kb .kb-key:focus-visible{outline:3px solid #fff58b;outline-offset:2px}
+.finnie-kb .kb-key.pressed{--cap-top:#fff690;--cap-bottom:#ffc400;--legend:#533000;border-color:#fff9bf;color:#432400;text-shadow:none;transform:translateY(4px);box-shadow:inset 0 2px 2px #fffbd4,0 2px 0 #e7a000,0 4px 0 #a96c00,0 5px 2px #0045a0,0 0 13px 4px #ffdc42aa;z-index:2}
+.finnie-kb .kb-key.pressed .kb-rays{opacity:1;transform:translate(-50%,-100%) scale(1)}
+.finnie-kb .kb-rays{position:absolute;left:50%;top:0;width:64px;height:32px;pointer-events:none;opacity:0;transform:translate(-50%,-92%) scale(.55);transition:none;filter:drop-shadow(0 0 5px #ffdf38)}
+.finnie-kb .kb-rays i{position:absolute;width:8px;height:18px;top:0;left:28px;border:2px solid #ffbd10;background:#fff8a4;border-radius:6px;box-shadow:0 0 0 1px #fff}
+.finnie-kb .kb-rays i:first-child{transform:translate(-20px,8px) rotate(-43deg);height:14px}.finnie-kb .kb-rays i:last-child{transform:translate(20px,8px) rotate(43deg);height:14px}
+.finnie-kb .kb-spacer{flex:0 0 57px;pointer-events:none}
+.finnie-kb .kb-nav-top{padding-bottom:3px}.finnie-kb .kb-nav-row{gap:5px}.finnie-kb .kb-nav-row .kb-key,.finnie-kb .kb-nav-top .kb-key{flex-basis:calc(62px - 5px)}
+@media(prefers-reduced-motion:reduce){.finnie-kb .kb-key,.finnie-kb .kb-rays{transition:none}}
+
+/* Only a physically held key or active pointer gets the yellow pressed state. */
+.finnie-kb .kb-key.latched:not(.pressed)::after{content:"";position:absolute;right:5px;top:5px;width:6px;height:6px;border-radius:50%;background:#7affb5;box-shadow:0 0 4px #7affb5;pointer-events:none}
+
+/* A fast tap can occur between display refreshes. Keep only the colour visible briefly; the key rises immediately. */
+.finnie-kb .kb-key.flash:not(.pressed){--cap-top:#fff690;--cap-bottom:#ffc400;--legend:#533000; color:#432400;border-color:#fff9bf;text-shadow:none;box-shadow:inset 0 2px 2px #fffbd4,0 3px 0 #e4a000,0 6px 0 #cf8c00,0 9px 0 #a96c00,0 11px 0 #083e9a,0 0 13px 4px #ffdc42aa;z-index:2}
+.finnie-kb .kb-key.flash .kb-rays{opacity:1;transform:translate(-50%,-100%) scale(1)}
