@@ -13,9 +13,9 @@ def load(page):
     html=(public/'index.html').read_text()
     css='\n'.join((public/f).read_text() for f in ['style.css','keyboard.css','motion.css'])
     css=re.sub(r"url\('([^']+)'\)",lambda m:"url('"+asset(m.group(1))+"')",css)
-    html=re.sub(r'<link rel="stylesheet" href="(?:style|keyboard|motion)\.css">','',html).replace('</head>','<style>'+css+'</style></head>')
+    html=re.sub(r'<link rel="stylesheet" href="(?:style|keyboard|motion)\.css(?:\?[^"]*)?">','',html).replace('</head>','<style>'+css+'</style></head>')
     for js in ['keyboard.js','app.js']:
-        html=html.replace('<script defer src="'+js+'"></script>','')
+        html=re.sub(r'<script defer src="'+re.escape(js)+r'(?:\?[^"]*)?"></script>','',html)
         html=html.replace('</body>','<script>'+(public/js).read_text()+'</script></body>')
     html=re.sub(r'(src|href)="(assets/[^"]+)"',lambda m:m.group(1)+'="'+asset(m.group(2))+'"',html)
     page.set_content(html,wait_until='load')
