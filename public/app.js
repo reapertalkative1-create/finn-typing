@@ -61,6 +61,34 @@
     if(c.top<p.top-1||c.bottom>p.bottom+1)passage.scrollTop=top;
   }
   function renderAll(){const frag=document.createDocumentFragment();nodes=words.map((w,i)=>{const el=document.createElement('span');el.className='word';el.textContent=w;frag.append(el,document.createTextNode(' '));return el;});passage.replaceChildren(frag);passage.scrollTop=0;$('notice').classList.remove('extra-notice');if(words.length)renderWord(0);metrics();}
+  // Expand only the practice text; preserve keyboard size and complete visible rows.
+  const practicePanel=$('passage'), shell=document.querySelector('.shell');
+  function practiceLayout(budget,maxFont,baseFont){
+    const minFont=Math.max(baseFont,Math.min(24,maxFont));
+    let lines=2;
+    for(let n=3;n<=4;n++){if(budget>=n*1.5*Math.max(minFont,maxFont-4))lines=n;}
+    return {lines,font:Math.max(baseFont,Math.min(maxFont,Math.floor(budget/(lines*1.5))))};
+  }
+  function fitPractice(){
+    practicePanel.style.removeProperty('--practice-font');
+    practicePanel.style.removeProperty('--practice-lines');
+    if(window.innerWidth>=1000){
+      const baseFont=parseFloat(getComputedStyle(practicePanel).fontSize);
+      const budget=passage.clientHeight+window.innerHeight-shell.getBoundingClientRect().bottom-12;
+      const maxFont=Math.max(baseFont,Math.min(38,Math.max(28,Math.round(window.innerWidth*.019))));
+      const {lines,font}=practiceLayout(budget,maxFont,baseFont);
+      practicePanel.style.setProperty('--practice-font',font+'px');
+      practicePanel.style.setProperty('--practice-lines',String(lines));
+      // Account for browser rounding and wrapped controls, without shrinking the keyboard.
+      if(shell.getBoundingClientRect().bottom>window.innerHeight-2){
+        practicePanel.style.removeProperty('--practice-font');
+        practicePanel.style.removeProperty('--practice-lines');
+      }
+    }
+    align();
+  }
+  let layoutFrame=0;
+  function queuePracticeLayout(){cancelAnimationFrame(layoutFrame);layoutFrame=requestAnimationFrame(fitPractice);}
   function focus(){if(!input.disabled)input.focus({preventScroll:true});}
   function reset(fresh=false){clearInterval(timer);timer=null;startAt=endAt=null;done=[];current='';composing=false;input.value='';keyboard.reset();syncKeyboard();if(fresh||!words.length)words=build();input.disabled=!words.length;$('notice').textContent='Gõ từng từ rồi nhấn Space để chuyển từ.';renderAll();}
   function tick(){if(metrics().remaining===0)finish();}
@@ -76,7 +104,7 @@
   for(const ev of ['paste','drop'])input.addEventListener(ev,e=>e.preventDefault());
   input.addEventListener('beforeinput',e=>{if(e.inputType==='insertFromPaste'||e.inputType==='insertFromDrop')e.preventDefault();});
   $('reset').addEventListener('click',()=>{reset();focus();});$('refresh').addEventListener('click',()=>{reset(true);focus();});$('duration').addEventListener('change',()=>{reset();focus();});
-  $('result').addEventListener('click',showResult);$('close').addEventListener('click',()=>dialog.close());$('resultBack').addEventListener('click',()=>dialog.close());$('retry').addEventListener('click',()=>{dialog.close();reset();focus();});dialog.addEventListener('close',focus);window.addEventListener('resize',align);
+  $('result').addEventListener('click',showResult);$('close').addEventListener('click',()=>dialog.close());$('resultBack').addEventListener('click',()=>dialog.close());$('retry').addEventListener('click',()=>{dialog.close();reset();focus();});dialog.addEventListener('close',focus);window.addEventListener('resize',queuePracticeLayout);
   // Focus before the native default action, without synthesizing text or altering IME.
   window.addEventListener('keydown',e=>{
     if(e.defaultPrevented||input.disabled||dialog.open||document.activeElement===input||!words.length)return;
@@ -90,6 +118,9 @@
     focus();
   },true);
   reset(true);
+  fitPractice();
+  const layoutObserver=new ResizeObserver(queuePracticeLayout);
+  layoutObserver.observe($('keyboard'));
   // Desktop is ready to type immediately; avoid opening the mobile software keyboard.
   if(!window.matchMedia('(pointer: coarse)').matches)focus();
 })();
