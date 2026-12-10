@@ -3,7 +3,7 @@ FINNIE HR - TEST DANH MAY
 1. Giai nen ZIP, bam MO-WEB.cmd de mo bang trinh duyet mac dinh Windows.
 2. Che do tu ngau nhien mac dinh; chon thoi gian; do kho co dinh la De. Go tung tu, Space/Enter de chuyen tu.
 3. Ban phim ao nhan chuot/cham; dung ban phim vat ly de go tieng Viet qua bo go cua he dieu hanh.
-4. Lam lai giu nguyen de; Lam moi tao de moi.
+4. Danh lai giu nguyen de; Lam moi tao de moi.
 5. Xem ket qua tam thoi khong dung dong ho. Het gio tu dong chot bai.
 6. Cloudflare: giu wrangler.toml va thu muc public. Chay npx wrangler deploy sau khi dang nhap Wrangler.
    Neu dang dung GitHub auto-deploy, thay source trong repo, kiem tra cau hinh build va commit/push.
@@ -47,6 +47,6 @@ CAP NHAT NHAN DIEN: Logo SVG moi, 19 icon SVG rieng, favicon moi. Giu nguyen ban
 
 HIEU UNG KET QUA: Nhay len, roi xuong giua va nay nhe (760ms), bong bong va tia nuoc tan dan. Ton trong nut Hieu ung dong va prefers-reduced-motion. Khong doi app.js, keyboard.js hay cach tinh diem.
 
-CAP NHAT CHE DO: Xoa 4 nut chon che do va trinh nhap van ban tuy chinh. Tu ngau nhien la che do duy nhat. Lam moi tao de moi, Lam lai giu de cu. 16 kiem tra logic dat; chua kiem thu Chromium ban cap nhat nay.
+CAP NHAT CHE DO: Xoa 4 nut chon che do va trinh nhap van ban tuy chinh. Tu ngau nhien la che do duy nhat. Lam moi tao de moi, Danh lai giu de cu. 16 kiem tra logic dat; chua kiem thu Chromium ban cap nhat nay.
 
 CAP NHAT DO KHO: Xoa muc chon do kho, co dinh muc De (tu dai toi da 4 ky tu). Giu nguyen thoi gian va cac nut con lai.
