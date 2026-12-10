@@ -1,9 +1,9 @@
 FINNIE HR - TEST DANH MAY
 
 1. Giai nen ZIP, bam MO-WEB.cmd de mo bang trinh duyet mac dinh Windows.
-2. Chon che do, thoi gian, do kho. Go tung tu, Space/Enter de chuyen tu.
+2. Che do tu ngau nhien mac dinh; chon thoi gian, do kho. Go tung tu, Space/Enter de chuyen tu.
 3. Ban phim ao nhan chuot/cham; dung ban phim vat ly de go tieng Viet qua bo go cua he dieu hanh.
-4. Lam lai giu nguyen de; Lam moi tao de moi (van ban tuy chinh giu noi dung da ap dung).
+4. Lam lai giu nguyen de; Lam moi tao de moi.
 5. Xem ket qua tam thoi khong dung dong ho. Het gio tu dong chot bai.
 6. Cloudflare: giu wrangler.toml va thu muc public. Chay npx wrangler deploy sau khi dang nhap Wrangler.
    Neu dang dung GitHub auto-deploy, thay source trong repo, kiem tra cau hinh build va commit/push.
@@ -32,7 +32,7 @@ Sửa hiển thị đoạn văn: desktop 2 dòng trọn vẹn, mobile 3 dòng; k
 
 TỰ ĐỘNG BẮT ĐẦU
 - Máy tính: mở trang là ô nhập sẵn sàng. Đồng hồ chỉ bắt đầu khi nhập ký tự đầu tiên, không tự chạy khi tải trang.
-- Nếu bấm ra ngoài vùng nhập, gõ ký tự sẽ tự chuyển về ô nhập bằng cơ chế nhập liệu gốc của trình duyệt. Không chặn phím tắt, ô chọn, trình sửa văn bản tùy chỉnh hoặc hộp kết quả.
+- Nếu bấm ra ngoài vùng nhập, gõ ký tự sẽ tự chuyển về ô nhập bằng cơ chế nhập liệu gốc của trình duyệt. Không chặn phím tắt, ô chọn hoặc hộp kết quả.
 - Điện thoại không tự bật bàn phím phần mềm khi tải trang; có thể chạm ô nhập/bàn phím ảo hoặc dùng bàn phím vật lý.
 - Giữ nguyên bàn phím 3D, Telex và thuật toán chấm điểm theo từ. Chưa kiểm thử UniKey thật trên Windows.
 
@@ -46,3 +46,5 @@ Sua loi trung cot co: giu cot co trong nen, chi hien va chuyen dong la co; can t
 CAP NHAT NHAN DIEN: Logo SVG moi, 19 icon SVG rieng, favicon moi. Giu nguyen ban phim 3D va logic cham diem. Kiem thu 180/180 bang Chromium nhung source; chua deploy va chua kiem thu UniKey tren Windows.
 
 HIEU UNG KET QUA: Nhay len, roi xuong giua va nay nhe (760ms), bong bong va tia nuoc tan dan. Ton trong nut Hieu ung dong va prefers-reduced-motion. Khong doi app.js, keyboard.js hay cach tinh diem.
+
+CAP NHAT CHE DO: Xoa 4 nut chon che do va trinh nhap van ban tuy chinh. Tu ngau nhien la che do duy nhat. Lam moi tao de moi, Lam lai giu de cu. 16 kiem tra logic dat; chua kiem thu Chromium ban cap nhat nay.
