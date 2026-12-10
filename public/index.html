@@ -35,22 +35,12 @@
         <div class="metric"><img class="ui-icon" src="assets/icons/speed.svg" alt="" aria-hidden="true" width="64" height="64"><div><span>Tốc độ (WPM)</span><div class="value"><strong id="speed">0</strong> <small>từ/phút</small></div></div></div>
         <div class="metric"><img class="ui-icon" src="assets/icons/accuracy.svg" alt="" aria-hidden="true" width="64" height="64"><div><span>Độ chính xác</span><div class="value"><strong id="accuracy">0%</strong></div></div></div>
       </section>
-      <nav id="modes" class="modes" aria-label="Chế độ luyện tập">
-        <button type="button" data-mode="free" aria-pressed="true"><img class="ui-icon" src="assets/icons/keyboard.svg" alt="" aria-hidden="true" width="64" height="64"> Luyện tập tự do</button>
-        <button type="button" data-mode="paragraph" aria-pressed="false"><img class="ui-icon" src="assets/icons/document.svg" alt="" aria-hidden="true" width="64" height="64"> Đoạn văn</button>
-        <button type="button" data-mode="random" aria-pressed="false"><img class="ui-icon" src="assets/icons/shuffle.svg" alt="" aria-hidden="true" width="64" height="64"> Từ ngẫu nhiên</button>
-        <button type="button" data-mode="custom" aria-pressed="false"><img class="ui-icon" src="assets/icons/edit.svg" alt="" aria-hidden="true" width="64" height="64"> Văn bản tùy chỉnh</button>
-      </nav>
       <section class="settings" aria-label="Cài đặt bài luyện">
         <label><img class="ui-icon" src="assets/icons/time.svg" alt="" aria-hidden="true" width="64" height="64"> Thời gian: <select id="duration"><option>15</option><option>30</option><option selected>60</option><option>120</option><option>300</option></select> giây</label>
         <label><img class="ui-icon" src="assets/icons/settings.svg" alt="" aria-hidden="true" width="64" height="64"> Độ khó: <select id="difficulty"><option value="0">Dễ</option><option value="1" selected>Trung bình</option><option value="2">Khó</option></select></label>
         <button type="button" id="refresh" class="small-button"><img class="ui-icon" src="assets/icons/refresh.svg" alt="" aria-hidden="true" width="64" height="64"> Làm mới</button>
       </section>
       <div class="counts"><span><img class="ui-icon" src="assets/icons/correct.svg" alt="" aria-hidden="true" width="64" height="64"> Ký tự đúng: <strong id="correct">0</strong></span><span class="dot">•</span><span><img class="ui-icon" src="assets/icons/wrong.svg" alt="" aria-hidden="true" width="64" height="64"> Ký tự sai: <strong id="wrong">0</strong></span></div>
-      <section id="customBox" class="custom-box" hidden>
-        <label for="custom">Văn bản luyện tập của bạn</label><textarea id="custom" maxlength="20000" rows="3" placeholder="Dán hoặc nhập văn bản muốn luyện tập..."></textarea>
-        <div class="custom-actions"><span id="customError" role="alert"></span><button type="button" id="apply" class="primary"><img class="ui-icon" src="assets/icons/correct.svg" alt="" aria-hidden="true" width="64" height="64"> Áp dụng văn bản</button></div>
-      </section>
       <section id="passage" class="passage" aria-label="Văn bản mẫu" tabindex="0"><div id="passageRows" class="passage-rows"></div></section>
       <div class="input-wrap"><img class="ui-icon" src="assets/icons/input.svg" alt="" aria-hidden="true" width="64" height="64"><input id="typing" type="text" aria-label="Nhập bài đánh máy" placeholder="Bắt đầu gõ tại đây..." spellcheck="false" autocomplete="off" autocapitalize="off" autocorrect="off" enterkeyhint="next" maxlength="20000"></div>
       <p id="notice" class="notice" role="status">Gõ từng từ rồi nhấn Space để chuyển từ.</p>
