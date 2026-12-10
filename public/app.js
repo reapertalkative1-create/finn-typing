@@ -31,7 +31,7 @@
     const sec=startAt===null?0:Math.max(0,Math.min(duration(),((endAt??performance.now())-startAt)/1000));
     return {right,wrong,sec,remaining:Math.max(0,Math.ceil(duration()-sec)),speed:right&&sec>0?Math.round(right*60/Math.max(1,sec)):0,accuracy:right+wrong?Math.round(right*100/(right+wrong)):0};
   }
-  function metrics(){const s=stats();$('time').textContent=s.remaining;$('speed').textContent=s.speed;$('accuracy').textContent=s.accuracy+'%';$('correct').textContent=s.right;$('wrong').textContent=s.wrong;return s;}
+  function metrics(){const s=stats();$('time').textContent=s.remaining;$('speed').textContent=s.speed;$('accuracy').textContent=s.accuracy+'%';$('wordCorrect').textContent=s.right;$('wordWrong').textContent=s.wrong;return s;}
   // Keep the reference text fixed: excess input is reported separately, not appended to the sample.
   function renderWord(i){
     const el=nodes[i];if(!el)return;
